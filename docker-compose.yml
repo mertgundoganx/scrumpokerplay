@@ -37,7 +37,7 @@ services:
       start_period: 30s
 
   app:
-    # Published on each release: latest, or an exact version such as 1.0.0.
+    # Published on each release: latest, or an exact version such as 1.0.1.
     image: ghcr.io/mertgundoganx/scrumpokerplay:latest
     # To build from this repository instead, remove the line above and use:
     # build: .

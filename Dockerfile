@@ -1,6 +1,9 @@
 # syntax=docker/dockerfile:1
 # An exact release and digest: builds repeat, and Dependabot bumps both.
-FROM node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
+# The build runs on the machine's own platform, whatever the image is for: its
+# output is JavaScript alone, the same everywhere, and Node crashes now and then
+# under emulation. Only the runner stage is of the image's platform.
+FROM --platform=$BUILDPLATFORM node:26.15.1-alpine3.25@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 
 # pnpm at the version "packageManager" in package.json names. Node's images
 # stopped shipping Corepack with Node 25, so npm installs it (checked against
