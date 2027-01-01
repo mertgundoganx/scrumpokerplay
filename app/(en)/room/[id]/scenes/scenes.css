@@ -1,0 +1,83 @@
+/*
+ * The table themes: the scene behind the room (one file each beside this one) and the table's own
+ * surface. Loaded with the first scene a room shows. Nothing here takes room or a click, and
+ * everything that moves stops under reduced motion.
+ */
+[data-table] { position: relative; isolation: isolate; }
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The sides of a wide screen; an upright one shows only the middle of the picture. */
+@media (max-aspect-ratio: 1/1) { .scene > .scene-side, .scene-comet { display: none; } }
+[data-table] .pc-stage > [role='note'] { background-color: #FEF4F2; }
+.dark [data-table] .pc-stage > [role='note'] { background-color: #33262B; }
+/* The invitation beside a host alone at the table: on paper, as the seats are. */
+[data-table] [data-invite] { background: #FFFFFF; }
+.dark [data-table] [data-invite] { background: var(--color-slate-900); }
+[data-table] .pc-stage .glass { box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.55); }
+
+/* Space */
+.scene-space { background: radial-gradient(60% 50% at 82% 24%, rgba(196, 74, 160, 0.42), transparent 70%), radial-gradient(55% 60% at 12% 60%, rgba(46, 120, 214, 0.42), transparent 70%), linear-gradient(#070B22, #1A1446 60%, #2B1B5E); }
+[data-table='space'] [data-seats] { background: radial-gradient(120% 140% at 50% 0%, #37307F, #15123B 70%); --tw-ring-color: #7B72D9; }
+[data-table='space'] [data-participant-id] { --tw-ring-color: rgba(142, 132, 240, 0.75); }
+.scene-stars { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='380' fill='%23fff'%3E%3Ccircle cx='24' cy='40' r='1.4'/%3E%3Ccircle cx='110' cy='96' r='1'/%3E%3Ccircle cx='190' cy='24' r='1.7'/%3E%3Ccircle cx='262' cy='140' r='1.1'/%3E%3Ccircle cx='340' cy='62' r='1.3'/%3E%3Ccircle cx='396' cy='190' r='1.6'/%3E%3Ccircle cx='60' cy='210' r='1.2'/%3E%3Ccircle cx='150' cy='270' r='1.6'/%3E%3Ccircle cx='232' cy='330' r='1'/%3E%3Ccircle cx='312' cy='286' r='1.4'/%3E%3Ccircle cx='20' cy='340' r='1'/%3E%3C/svg%3E"); }
+.scene-stars-2 { background-size: 610px 550px; background-position: 130px 70px; opacity: 0.8; }
+.scene-stars-3 { background-size: 300px 270px; background-position: 50px 190px; opacity: 0.35; }
+/* One star large enough to twinkle: a point with four rays. */
+.scene-twinkle { position: absolute; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 9px 2px rgba(190, 205, 255, 0.8); }
+.scene-comet { position: absolute; top: 12%; left: 4%; width: 170px; height: 2px; border-radius: 2px; rotate: 24deg; opacity: 0; background: linear-gradient(90deg, transparent, #FFFFFF); }
+
+/* Forest: morning, and night with the dark theme */
+.scene-forest { background: linear-gradient(#BFE3E0, #E6F2D2 45%, #F6EBC4); }
+.fo-hill { fill: #A9D0BC; } .fo-far { fill: #7FB79B; } .fo-mid { fill: #3E8461; } .fo-moss { fill: #5C9A4A; } .fo-near { fill: #356B34; } .fo-fern { stroke: #24552B; }
+.fo-night { display: none; }
+.dark .scene-forest { background: linear-gradient(#08131F, #10283A 50%, #1B4042); }
+.dark :is(.fo-day) { display: none; }
+.dark .fo-night { display: inline; }
+.dark .fo-hill { fill: #17363F; } .dark .fo-far { fill: #14333A; } .dark .fo-mid { fill: #0D2529; } .dark .fo-moss { fill: #16382A; } .dark .fo-near { fill: #0A1E18; } .dark .fo-fern { stroke: #1F4A34; } .dark .fo-mist { opacity: 0.14; }
+.scene-fly { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #F6FF9E; box-shadow: 0 0 12px 4px rgba(226, 255, 120, 0.7); }
+[data-table='forest'] [data-seats] { background: repeating-linear-gradient(90deg, transparent 0 158px, rgba(50, 25, 8, 0.55) 158px 161px), repeating-linear-gradient(91deg, rgba(60, 30, 10, 0.16) 0 2px, transparent 2px 9px, rgba(255, 220, 170, 0.08) 9px 11px, transparent 11px 21px), linear-gradient(#A8703E, #8A5729); --tw-ring-color: #5E3816; }
+.dark [data-table='forest'] [data-seats] { background: repeating-linear-gradient(90deg, transparent 0 158px, rgba(20, 10, 4, 0.7) 158px 161px), repeating-linear-gradient(91deg, rgba(20, 10, 4, 0.22) 0 2px, transparent 2px 9px, rgba(255, 220, 170, 0.05) 9px 11px, transparent 11px 21px), linear-gradient(#5E3D22, #452A14); }
+
+/* Casino */
+.scene-casino { background: radial-gradient(70% 60% at 50% 30%, #6E1420, #2A0509 90%); }
+[data-table='casino'] [data-seats] { padding: 16px; background: radial-gradient(100% 130% at 50% 0%, #1F9560, #0B5232 80%); border-radius: 22px; box-shadow: inset 0 0 0 7px #5E2F14, inset 0 0 0 9px #E0B254, inset 0 8px 26px 8px rgba(0, 0, 0, 0.35); }
+
+/* Retro */
+.scene-retro { background: linear-gradient(#140733, #3A0F63 40%, #8E2A8B 62%, #FF6FA3 71%); }
+.scene-grid { position: absolute; inset-inline: 0; bottom: 0; height: 28.9%; overflow: hidden; background: linear-gradient(#2A0A52, #0E0424); perspective: 260px; perspective-origin: 50% 0; }
+.scene-grid i { position: absolute; left: -70%; right: -70%; top: 0; height: 780px; transform-origin: 50% 0; transform: rotateX(68deg); background: repeating-linear-gradient(#FF4FA0 0 2px, transparent 2px 60px), repeating-linear-gradient(90deg, #FF4FA0 0 2px, transparent 2px 60px); }
+.scene-retro > svg { z-index: 1; }
+.scene-retro > svg:first-of-type { z-index: 0; }
+[data-table='retro'] [data-seats] { background: repeating-linear-gradient(rgba(54, 230, 240, 0.2) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(54, 230, 240, 0.2) 0 1px, transparent 1px 28px), linear-gradient(#2A0E5C, #4A1470); box-shadow: 0 0 0 2px #FF4FA0, 0 0 22px rgba(255, 79, 160, 0.55); }
+[data-table='retro'] [data-participant-id] { --tw-ring-color: rgba(54, 230, 240, 0.85); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene { animation: scene-in 0.6s ease-out both; }
+  .scene-twinkle { animation: scene-twinkle 3.6s ease-in-out infinite; }
+  .scene-twinkle-1 { animation-delay: -1.2s; }
+  .scene-twinkle-2 { animation-delay: -2.4s; }
+  .scene-glow { animation: scene-dim 6s ease-in-out infinite; }
+  .scene-comet { animation: scene-comet 11s ease-in 3s infinite; }
+  .scene-bob { animation: scene-bob 5s ease-in-out infinite; }
+  .scene-drift { animation: scene-drift 13s ease-in-out infinite; transform-origin: 7% 88%; }
+  .scene-wink { animation: scene-wink 5.5s infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  .scene-fly { animation: scene-fly 7s ease-in-out infinite; }
+  .scene-fly-1 { animation-duration: 9s; animation-delay: -3s; }
+  .scene-fly-2 { animation-duration: 11s; animation-delay: -6s; }
+  /* A page-sized layer in motion is dear on a phone, where the table covers most of it anyway. */
+  @media (min-aspect-ratio: 1/1) {
+    .scene-beams { animation: scene-dim 9s ease-in-out infinite; }
+    .scene-grid i { animation: scene-roll 2.4s linear infinite; }
+  }
+  .scene-step { animation: scene-step 1.2s steps(1) infinite; }
+}
+@keyframes scene-in { from { opacity: 0; } }
+@keyframes scene-twinkle { 50% { opacity: 0.2; scale: 0.6; } }
+@keyframes scene-dim { 50% { opacity: 0.55; } }
+@keyframes scene-comet { 0% { opacity: 0; transform: translateX(0); } 1.5% { opacity: 1; } 7%, 100% { opacity: 0; transform: translateX(62vw); } }
+@keyframes scene-bob { 50% { transform: translate(5px, -16px); } }
+@keyframes scene-drift { 50% { transform: rotate(5deg) translateY(-6px); } }
+@keyframes scene-wink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes scene-fly { 0%, 100% { transform: translate(0, 0); opacity: 0.15; } 30% { opacity: 1; } 50% { transform: translate(34px, -46px); opacity: 0.4; } 75% { transform: translate(-18px, -22px); opacity: 1; } }
+@keyframes scene-roll { from { transform: rotateX(68deg) translateY(-60px); } to { transform: rotateX(68deg) translateY(0); } }
+@keyframes scene-step { 50% { translate: 12px 4px; } }
