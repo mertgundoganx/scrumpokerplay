@@ -6,6 +6,10 @@ as far as it fits an application: a major version marks a large step or changes 
 
 ## [Unreleased]
 
+### For your own instance
+
+- A smaller Docker image: an image library that nothing used at runtime is no longer in it.
+
 ## [1.0.0] - 2027-01-01
 
 Real-time planning poker in the browser, free and open source, without accounts, ads or tracking cookies.

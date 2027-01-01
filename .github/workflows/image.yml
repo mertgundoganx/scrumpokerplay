@@ -41,7 +41,8 @@ jobs:
         with:
           persist-credentials: false
 
-      # linux/arm64 is built under emulation.
+      # For the few commands of the linux/arm64 image's last stage; the build itself
+      # runs on the runner's own platform (Dockerfile).
       - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
         with:
           platforms: arm64

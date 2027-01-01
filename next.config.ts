@@ -42,12 +42,17 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// Next's image code names sharp, so the build copies its native library along. The
+// share images are drawn during the build and nothing else uses it.
+const SHARP = ['**/node_modules/sharp', '**/node_modules/sharp/**/*', '**/node_modules/@img/**/*'];
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   reactCompiler: true,
   poweredByHeader: false,
-  // No next/image anywhere: nothing to optimize, and sharp stays out of the image.
+  // No next/image anywhere: nothing to optimize.
   images: { unoptimized: true },
+  outputFileTracingExcludes: { '/**': SHARP, 'next-server': SHARP },
   experimental: {
     // proxy.ts buffers request bodies; it refuses larger ones by Content-Length,
     // and this caps what a body without one can make it hold. Twice
