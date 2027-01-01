@@ -6,8 +6,13 @@ as far as it fits an application: a major version marks a large step or changes 
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-01
+
+The same site as 1.0.0, and the first release with a Docker image: the build of the 1.0.0 image failed.
+
 ### For your own instance
 
+- The image is built without emulation, for linux/amd64 and linux/arm64.
 - A smaller Docker image: an image library that nothing used at runtime is no longer in it.
 
 ## [1.0.0] - 2027-01-01
@@ -46,5 +51,6 @@ Real-time planning poker in the browser, free and open source, without accounts,
 - Needs `ROOM_TOKEN_SECRET` and HTTPS; Redis is optional and keeps the rooms through a restart. Building from the source
   needs Node.js 26 or later.
 
-[Unreleased]: https://github.com/mertgundoganx/scrumpokerplay/compare/v1.0.0...master
+[Unreleased]: https://github.com/mertgundoganx/scrumpokerplay/compare/v1.0.1...master
+[1.0.1]: https://github.com/mertgundoganx/scrumpokerplay/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/mertgundoganx/scrumpokerplay/releases/tag/v1.0.0

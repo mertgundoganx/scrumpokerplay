@@ -445,7 +445,7 @@ linux/arm64, with these tags:
 
 | Tag | Points at |
 |---|---|
-| `1.0.0` | That release, and it stays there |
+| `1.0.1` | That release, and it stays there |
 | `1.0` | The newest release of 1.0 |
 | `latest` | The newest release |
 
@@ -471,7 +471,7 @@ release is published, with a signed build provenance attestation: a record of th
 built it. Check it with the GitHub CLI:
 
 ```bash
-gh attestation verify oci://ghcr.io/mertgundoganx/scrumpokerplay:1.0.0 --repo mertgundoganx/scrumpokerplay
+gh attestation verify oci://ghcr.io/mertgundoganx/scrumpokerplay:1.0.1 --repo mertgundoganx/scrumpokerplay
 ```
 
 **By hand.** The same with `docker` alone, from a clone:
